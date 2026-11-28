@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share the published GPU image lifecycle with native and WebGL2 hosts.
+
 - Use the published Ziran bbaac5e4 and Kryon f2156efb TSX graph for charts,
   native hosts and the website catalogue.
 
