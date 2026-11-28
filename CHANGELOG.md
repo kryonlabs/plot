@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Pin Ziran ef3f600d and Kryon 6dd57498 so chart hosts keep one Kryon in the
+- Pin Ziran ef3f600d and Kryon 04a6d240 so chart hosts keep one Kryon in the
   graph with typed TSX composition.
 
 - Pin Ziran fe57aa00 and Kryon 0724d828 so chart hosts keep one Kryon in the
