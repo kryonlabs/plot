@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Pin Ziran fe57aa00 and Kryon 0724d828 so chart hosts keep one Kryon in the
+  graph with typed TSX composition.
+
 - Pin Ziran e265c54e and Kryon f4bda473 so chart hosts keep one Kryon in the graph with typed TSX composition.
 
 - Use published Ziran dc3ecf0a and Kryon e2b0fbd8 for typed TSX composition over the native chart implementations.
