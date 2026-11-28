@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Use the published Ziran bbaac5e4 and Kryon 9a69a261 TSX graph for charts,
+  native hosts and the website catalogue.
+
 - Pin Ziran ef3f600d and Kryon 04a6d240 so chart hosts keep one Kryon in the
   graph with typed TSX composition.
 
