@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Use Kryon's published Android frame readiness, portable audio and asset fixes.
+
 - Align the native TSX package graph with the published Kryon renderer and
   carousel fixes.
 
