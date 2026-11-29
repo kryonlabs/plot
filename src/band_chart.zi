@@ -9,11 +9,13 @@
     host_api :: #system_library "host_api";
     BandChartHostedHost :: (session: Session, props: BandChartProps, points: []BandChartPoint,
         bands: []BandChartBand) -> BandChartResult #foreign host_api;
+    #scope_package
     #program_export
     BandChart :: (session: Session, props: BandChartProps, points: []BandChartPoint,
         bands: []BandChartBand) -> BandChartResult {
         return BandChartHostedHost(session, props, points, bands)
     }
+    #scope_export
 } else {
     #import "kryon/drawing_props"
     #import "kryon/geometry"
@@ -153,6 +155,7 @@
 
     // Draws the chart and returns the point whose label shows: the one under
     // the pointer, or on a touch screen the one tapped last.
+    #scope_package
     #program_export
     BandChart :: (session: Session, props: BandChartProps, points: []BandChartPoint,
         bands: []BandChartBand) -> BandChartResult {
@@ -221,4 +224,5 @@
         }
         return result
     }
+    #scope_export
 }

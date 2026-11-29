@@ -439,7 +439,7 @@ ChartCrosshair :: (session: Session, view: ChartFrame, domain: ChartDomain, date
     PaintLine(session, view.node, Rectangle.{x, view.plot.y, 0.0, view.plot.height}, view.text)
 }
 
-#scope_export
+#scope_package
 
 #program_export
 XYChart :: (session: Session, props: ChartProps, series: []XYSeries) -> ChartHit {
@@ -609,7 +609,7 @@ ChartCategory :: (session: Session, view: ChartFrame, label: string, index: s64,
     }
 }
 
-#scope_export
+#scope_package
 
 #program_export
 BarChart :: (session: Session, props: ChartProps, categories: []string, series: []BarSeries) -> ChartHit {
@@ -651,6 +651,8 @@ BarChart :: (session: Session, props: ChartProps, categories: []string, series: 
     if hit.active { ChartTipValue(session, view, categories[hit.index], series[hit.series].name, hit.y, false) }
     return hit
 }
+
+#scope_export
 
 #program_export
 HeatmapHit :: (area: Rectangle, cols: s64, rows: s64, cells: []ChartValue,
@@ -708,7 +710,7 @@ HeatLegend :: (session: Session, view: *ChartFrame, span: float64) {
     view.plot.height -= 30.0
 }
 
-#scope_export
+#scope_package
 
 #program_export
 HeatmapChart :: (session: Session, props: ChartProps, columns: []string,
@@ -752,6 +754,8 @@ HeatmapChart :: (session: Session, props: ChartProps, columns: []string,
     return hit
 }
 
+#scope_export
+
 WaterfallSpan :: struct { start: float64; finish: float64; valid: bool }
 
 #program_export
@@ -762,6 +766,8 @@ WaterfallApply :: (running: float64, step: WaterfallStep) -> WaterfallSpan {
     if !Finite.Finite64(finish) { return WaterfallSpan.{running, running, false} }
     return WaterfallSpan.{start, finish, true}
 }
+
+#scope_package
 
 #program_export
 WaterfallChart :: (session: Session, props: ChartProps, steps: []WaterfallStep) -> ChartHit {
@@ -924,7 +930,7 @@ DrawTimeCandles :: (session: Session, props: ChartProps, bars: []Candle.PriceBar
     return hit
 }
 
-#scope_export
+#scope_package
 
 // Chronological OHLC panes align with XYChart using the same left edge,
 // width and x range. Supply the active pane's hit.x to peers.

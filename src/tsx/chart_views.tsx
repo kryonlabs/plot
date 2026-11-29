@@ -36,11 +36,18 @@ export interface CandleChartProps {
     range: Native.CandleRange;
 }
 
-export interface BandChartProps {
+export interface CandleMarkersProps {
     session: Session;
-    props: Native.BandChartProps;
-    points: Native.BandChartPoint[];
-    bands: Native.BandChartBand[];
+    props: Native.CandleChartProps;
+    bars: Native.PriceBar[];
+    markers: Native.ChartMarker[];
+}
+
+export interface CandlePriceLevelsProps {
+    session: Session;
+    props: Native.CandleChartProps;
+    range: Native.CandleRange;
+    levels: Native.ChartPriceLevel[];
 }
 
 export function LineChart(widget: LineChartProps): void {
@@ -60,6 +67,10 @@ export function CandleChart(widget: CandleChartProps): void {
     Native.CandleChart(widget.session, widget.props, widget.bars, widget.range);
 }
 
-export function BandChart(widget: BandChartProps): Native.BandChartResult {
-    return Native.BandChart(widget.session, widget.props, widget.points, widget.bands);
+export function CandleMarkers(widget: CandleMarkersProps): s32 {
+    return Native.CandleMarkers(widget.session, widget.props, widget.bars, widget.markers);
+}
+
+export function CandlePriceLevels(widget: CandlePriceLevelsProps): s32 {
+    return Native.CandlePriceLevels(widget.session, widget.props, widget.range, widget.levels);
 }

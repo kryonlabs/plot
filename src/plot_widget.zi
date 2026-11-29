@@ -100,6 +100,7 @@ PlotObservedRange :: (values: []float32,
 
 // Values are borrowed for this frame. The retained node keeps only its key,
 // bounds, and semantic label; the caller supplies the next frame's values.
+#scope_package
 #program_export
 Plot :: (session: Session, props: PlotProps, values: []float32) -> s32 {
     bounds: Rectangle = props.bounds

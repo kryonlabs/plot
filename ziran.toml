@@ -20,6 +20,7 @@ Plot = "src/Plot/module.zi"
 PlotWidget = "src/PlotWidget/module.zi"
 "tsx/plot" = "src/tsx/plot_view.tsx"
 "tsx/charts" = "src/tsx/chart_views.tsx"
+"tsx/band_chart" = "src/tsx/band_chart_view.tsx"
 "tsx/dashboard" = "src/tsx/dashboard_chart_views.tsx"
 
 band_chart = "src/band_chart.zi"

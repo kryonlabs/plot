@@ -37,28 +37,38 @@ using Charts :: #import "plot/Plot";
 using Surface :: #import "plot/PlotWidget";
 ```
 
-The package exports `PriceBar`, `CandleChartProps`, `CandleChart`,
-`CandleRangeFor`, `ChartMarker`, `CandleMarkers`, `ChartPriceLevel`,
-`CandlePriceLevels`, `SMAAt`, `EMAAt`, and
-the line chart API. Ziran locks Plot and Kryon to exact commits. No source
+The native modules export `PriceBar`, `CandleChartProps`, `CandleRangeFor`,
+`ChartMarker`, `ChartPriceLevel`, `SMAAt`, `EMAAt`, chart data, projections,
+ranges and hit tests. Retained chart composition is package-private; application
+screens import the typed TSX components. Ziran locks Plot and Kryon to exact commits. No source
 links or copied chart files are needed in a consuming package. Run
 `ziran update` to refresh every dependency in a project, or
 `ziran update kryon` in this package to refresh only Kryon.
 
-ATR consumes Plot through its package manifest and canonical local overrides
-during integration. Other packages can use the dependency directly.
+ATR consumes the published Plot dependency through its package manifest and
+generated lock, using the same workflow as other applications.
 Public module names use `UpperCamelCase` (`Kryon`, `PlotWidget`, `Plot`).
 Lowercase names such as `plot_widget` are implementation modules; the
 lowercase `plot` export remains available for existing consumers.
 
 ## TSX authoring
 
-Import `Plot` from `plot/tsx/plot`, line, candle and band charts from
-`plot/tsx/charts`, and `XYChart`, grouped bars, heatmaps, waterfalls and
+Import `Plot` from `plot/tsx/plot`, line and candle charts from
+`plot/tsx/charts`, `BandChart` from `plot/tsx/band_chart`, and `XYChart`, grouped bars, heatmaps, waterfalls and
 linked time candles from `plot/tsx/dashboard`. Each component takes the draw
 session and its native checked props. Numeric algorithms, data declarations
 and ranges stay available from `plot/Plot` and `plot/PlotWidget`.
 Use `nativeSlice(values)` to pass a fixed array as chart data.
+
+The band component imports only its native widget and shared records from
+`plot/band_chart_props`. Hosted UI bundles use this same TSX component through
+the existing chart host capability, without importing the desktop chart tree.
+
+`CandleMarkers` and `CandlePriceLevels` from `plot/tsx/charts` compose the
+native interactive annotations. They take the session, native candle props and
+marker or level slices; price levels also take the checked candle range. Each
+returns the activated index, or `-1`, so TSX event wiring can call the native
+application action. The annotation data types remain native exports.
 
 ```tsx
 import { Session } from "kryon/session";

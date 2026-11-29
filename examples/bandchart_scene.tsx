@@ -8,8 +8,8 @@ import { ThemeMetricRole } from "kryon/theme";
 import { Box } from "kryon/tsx/box";
 import { Column } from "kryon/tsx/layout";
 import { Text } from "kryon/tsx/text";
-import { BandChartBand, BandChartPoint } from "plot/Plot";
-import { BandChart } from "plot/tsx/charts";
+import { BandChartBand, BandChartPoint } from "plot/band_chart_props";
+import { BandChart } from "plot/tsx/band_chart";
 
 function DrawExample(session: Session, bounds: Rectangle, key: u64): void {
     const values: [float32, float32, float32, float32, float32, float32, float32, float32] = [3, 5, 4, 8, 6, 9, 8, 11];

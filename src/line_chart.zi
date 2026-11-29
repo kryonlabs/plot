@@ -66,6 +66,9 @@ ChartRangeForBoth :: (values: []float32, previous: []float32) -> ChartRange {
     return ChartRangeFor(both[:])
 }
 
+// Native composition is shared by the package's typed TSX components.
+#scope_package
+
 // The card and its five horizontal grid lines; false when nothing fits.
 LineChartFrame :: (session: Session, props: LineChartProps,
     chart_range: ChartRange) -> bool {

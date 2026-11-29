@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Keep retained chart composition package-private behind the typed TSX
+  components. Native data, calculations, hit tests and drawing hooks remain
+  available. Add TSX components for interactive candle markers and price levels.
+- Import `BandChart` from `plot/tsx/band_chart` so hosted bundles retain only
+  its shared data and native host capability, without the other chart widgets.
+
 - Pin Kryon de391af5 with Ziran bbaac5e4 for the shared TSX consumer graph
   and native project build helpers with owned fingerprint scratch.
 

@@ -345,6 +345,8 @@ EMAAt :: (bars: []PriceBar, index: s32, period: s32) -> float32 {
     return value
 }
 
+#scope_package
+
 DrawAverage :: (session: Session, props: CandleChartProps,
     bars: []PriceBar, range: CandleRange, period: s32,
     exponential: bool, color: Color) {
@@ -464,6 +466,8 @@ CandleChart :: (session: Session, props: CandleChartProps,
     }
 }
 
+#scope_export
+
 #program_export
 CandleMarkerX :: (bars: []PriceBar, visible_count: s32,
     bounds: Rectangle, timestamp: s64) -> float32 {
@@ -491,6 +495,8 @@ CandleMarkerX :: (bars: []PriceBar, visible_count: s32,
     }
     return -1.0
 }
+
+#scope_package
 
 // Draws caller-labelled horizontal levels and returns the activated level.
 #program_export
