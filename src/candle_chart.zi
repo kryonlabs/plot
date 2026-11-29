@@ -542,8 +542,16 @@ CandleMarkers :: (session: Session, props: CandleChartProps,
                 markers[index].color)
             marker: ButtonWidget.Props
             marker.key = props.key + cast(u64)1000 + cast(u64)index
-            marker.bounds = Rectangle.{x - 11.0, price.y + 2.0, 22.0, 20.0}
             marker.label = markers[index].label
+            marker.bounds.height = 20.0
+            marker.bounds = ButtonWidget.ButtonMeasure(marker)
+            if marker.bounds.width > price.width { marker.bounds.width = price.width }
+            marker.bounds.x = x - marker.bounds.width * 0.5
+            marker.bounds.y = price.y + 2.0
+            if marker.bounds.x < price.x { marker.bounds.x = price.x }
+            if marker.bounds.x + marker.bounds.width > price.x + price.width {
+                marker.bounds.x = price.x + price.width - marker.bounds.width
+            }
             if ButtonView.Button(.{session = session, props = marker}) { selected = index }
         }
         index += 1

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Measure candle marker buttons from their themed labels and keep them inside
+  the chart, so event names remain readable and their hit bounds match.
+- Select the shared Kryon revision with native Go desktop processes and bounded
+  idle picture caches, keeping optional chart consumers on one dependency graph.
+
 - Keep retained chart composition package-private behind the typed TSX
   components. Native data, calculations, hit tests and drawing hooks remain
   available. Add TSX components for interactive candle markers and price levels.
