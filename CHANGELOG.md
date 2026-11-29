@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share the published Ziran stream and Kryon tray fixes for native C and Go applications.
+
 - Measure candle marker buttons from their themed labels and keep them inside
   the chart, so event names remain readable and their hit bounds match.
 - Select the shared Kryon revision with native Go desktop processes and bounded
