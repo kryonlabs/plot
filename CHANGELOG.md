@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Use the published Kryon shader pinning fix for native Go rendering.
+
 - Share the published Ziran stream and Kryon tray fixes for native C and Go applications.
 
 - Measure candle marker buttons from their themed labels and keep them inside
