@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Align the native TSX package graph with the published Kryon renderer and
+  carousel fixes.
+
 - Share the published native TSX ownership fixes and in-process ZX platform
   with current Kryon applications and chart examples.
 
