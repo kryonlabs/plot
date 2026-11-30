@@ -2,17 +2,13 @@
 // good values that can change from one slot on. Each point is good, not, or
 // unjudged; the point under the pointer, or tapped last, shows its label.
 #import "kryon/geometry"
-#import "kryon/font_metrics"
 #import "band_chart_props"
 
 // Space for the scale labels and markers is shared with callers that add
 // their own horizontal axis.
 #program_export
-BandChartPlotBounds :: (props: BandChartProps) -> Rectangle {
-    widest := GlyphWidth(props.top_label, props.font, "")
-    bottom := GlyphWidth(props.bottom_label, props.font, "")
-    if bottom > widest { widest = bottom }
-    axis := cast(float32)widest + 12.0
+BandChartPlotBoundsForWidth :: (props: BandChartProps, label_width: s32) -> Rectangle {
+    axis := cast(float32)label_width + 12.0
     padding := cast(float32)props.font * 0.5 + 3.0
     if padding < 10.0 { padding = 10.0 }
     return Rectangle.{props.bounds.x + axis, props.bounds.y + padding,
@@ -36,11 +32,20 @@ BandChartPlotBounds :: (props: BandChartProps) -> Rectangle {
 } else {
     #import "kryon/drawing_props"
     #import "kryon/paint_queue"
+    #import "kryon/font_metrics"
     #import "kryon/session"
     #import "kryon/tree_input"
     PressWidget :: #import "kryon/press";
     PressView :: #import "kryon/tsx/press";
 
+
+    #program_export
+    BandChartPlotBounds :: (props: BandChartProps) -> Rectangle {
+        widest := GlyphWidth(props.top_label, props.font, "")
+        bottom := GlyphWidth(props.bottom_label, props.font, "")
+        if bottom > widest { widest = bottom }
+        return BandChartPlotBoundsForWidth(props, widest)
+    }
 
     #program_export
     BandChartY :: (plot: Rectangle, props: BandChartProps, value: float32) -> float32 {

@@ -187,9 +187,9 @@ records are in `band_chart_props`, and `scripts/generate-codec.py` generates
 their codec on top of Kryon's widget codec. A chart takes at most 366 points
 and 366 bands.
 
-Use `BandChartPlotBounds(props)` to align a horizontal axis with the plot in
-native and portable charts. Each bar occupies one equal-width slot, starting
-at the left edge of the plot.
+Use `BandChartPlotBoundsForWidth(props, label_width)` to align a horizontal
+axis with the plot. Pass the greater of the two measured vertical labels. A
+bar occupies one equal-width slot, starting at the left edge of the plot.
 
 `CandleRangeFor(bars, visible_count, logarithmic = false)` supports a positive
 logarithmic price domain while keeping linear callers compatible. Range fields
