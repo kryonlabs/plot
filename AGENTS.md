@@ -26,8 +26,8 @@ make dashboard-zx        # ZX build of the dashboard cookbook
 
 ## Pins
 
-- Ziran toolchain: `f065682d0dd8def8cb411d1362694d7378f7c172`
-- Kryon: `5ea2f9a3889401a5d94f97d083f5716140343a2a`
+- Ziran toolchain: `52aa406339da1e6d3c064d785f266dc87bdfd57d`
+- Kryon: `7f9c3c4811cf921204a4af4128a250ac8a1e3d17`
 
 Public module names use `UpperCamelCase`; lowercase names are implementation
 modules. Commit as Waozi <waozi@proton.me>; ordinary changes stay in
