@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align band chart axes with shared plot bounds and both labelled gridlines.
+
 - Use Kryon 75745646's direct desktop ZX player pointer input for dashboard
   bundles.
 

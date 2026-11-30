@@ -1,11 +1,28 @@
 // Values over a row of slots, such as the last 30 days, against a band of
 // good values that can change from one slot on. Each point is good, not, or
 // unjudged; the point under the pointer, or tapped last, shows its label.
+#import "kryon/geometry"
+#import "kryon/font_metrics"
+#import "band_chart_props"
+
+// Space for the scale labels and markers is shared with callers that add
+// their own horizontal axis.
+#program_export
+BandChartPlotBounds :: (props: BandChartProps) -> Rectangle {
+    widest := GlyphWidth(props.top_label, props.font, "")
+    bottom := GlyphWidth(props.bottom_label, props.font, "")
+    if bottom > widest { widest = bottom }
+    axis := cast(float32)widest + 12.0
+    padding := cast(float32)props.font * 0.5 + 3.0
+    if padding < 10.0 { padding = 10.0 }
+    return Rectangle.{props.bounds.x + axis, props.bounds.y + padding,
+        props.bounds.width - axis - 8.0, props.bounds.height - padding * 2.0}
+}
+
 #if #defined(KRYON_HOSTED_UI) {
     // A portable bundle submits the chart to its host, which draws it with
     // this widget (band_chart_host.zi).
     #import "kryon/session"
-    #import "band_chart_props"
     host_api :: #system_library "host_api";
     BandChartHostedHost :: (session: Session, props: BandChartProps, points: []BandChartPoint,
         bands: []BandChartBand) -> BandChartResult #foreign host_api;
@@ -18,31 +35,12 @@
     #scope_export
 } else {
     #import "kryon/drawing_props"
-    #import "kryon/geometry"
     #import "kryon/paint_queue"
     #import "kryon/session"
-    #import "kryon/font_metrics"
     #import "kryon/tree_input"
     PressWidget :: #import "kryon/press";
     PressView :: #import "kryon/tsx/press";
 
-    #import "band_chart_props"
-
-    BandChartAxisWidth :: (props: BandChartProps) -> float32 {
-        widest: s32 = GlyphWidth(props.top_label, props.font, "")
-        bottom: s32 = GlyphWidth(props.bottom_label, props.font, "")
-        if bottom > widest { widest = bottom }
-        return cast(float32)widest + 12.0
-    }
-
-    // The plot's area: right of the scale labels, with room for dots at the
-    // top and bottom.
-    #program_export
-    BandChartPlotBounds :: (props: BandChartProps) -> Rectangle {
-        axis: float32 = BandChartAxisWidth(props)
-        return Rectangle.{props.bounds.x + axis, props.bounds.y + 10.0,
-            props.bounds.width - axis - 8.0, props.bounds.height - 20.0}
-    }
 
     #program_export
     BandChartY :: (plot: Rectangle, props: BandChartProps, value: float32) -> float32 {
@@ -169,6 +167,9 @@
         area.label = props.semantic_label
         pressed: PressWidget.PressResult = PressView.Press(.{session = session, props = area})
         BandChartBands(session, props, plot, bands)
+        if props.top_label != "" {
+            PaintLine(session, -1, Rectangle.{plot.x, plot.y, plot.width, 0.0}, props.grid_color)
+        }
         PaintLine(session, -1, Rectangle.{plot.x, plot.y + plot.height,
             plot.width, 0.0}, props.grid_color)
         PaintClippedLabel(session, -1, props.top_label, cast(s32)props.bounds.x,
