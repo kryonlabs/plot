@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Use Kryon 75745646's direct desktop ZX player pointer input for dashboard
+  bundles.
+
 - Use Kryon 232fcaa5's shared desktop ZX clock capabilities for native executables.
 
 - Use Kryon 7dc876a6's GPU-only desktop drawing and shared desktop ZX
