@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Use Kryon 232fcaa5's shared desktop ZX clock capabilities for native executables.
+
 - Use Kryon 7dc876a6's GPU-only desktop drawing and shared desktop ZX
   document storage.
 
