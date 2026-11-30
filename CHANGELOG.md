@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Use Kryon 7dc876a6's GPU-only desktop drawing and shared desktop ZX
+  document storage.
+
 - Align the shared TSX dependencies with Kryon 5a08a314.
 
 - Use the shared Ziran 52aa4063 and Kryon 7f9c3c48 toolchain for typed TSX
