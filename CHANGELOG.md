@@ -4,6 +4,8 @@
 
 - Align Plot with Ziran 0.10.2 and Kryon e29b5dcbc.
 
+- Borrow band chart points and bands through native slice props.
+
 - Align Plot with Kryon b0636e491's deterministic AVIF pin.
 
 - Align band chart axes with shared plot bounds and both labelled gridlines.

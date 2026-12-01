@@ -5,8 +5,8 @@ import { Session } from "kryon/session";
 export interface BandChartProps {
     session: Session;
     props: Data.BandChartProps;
-    points: Data.BandChartPoint[];
-    bands: Data.BandChartBand[];
+    points: NativeSlice<Data.BandChartPoint>;
+    bands: NativeSlice<Data.BandChartBand>;
 }
 
 export function BandChart(widget: BandChartProps): Data.BandChartResult {
