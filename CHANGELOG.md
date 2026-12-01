@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pin Kryon to e90355f1.
+
 - Pin the Ziran toolchain to a8a04f96 and Kryon to 34e7b715.
 
 - Align Plot with Ziran 0.10.2 and Kryon e29b5dcbc.
