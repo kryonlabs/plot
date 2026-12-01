@@ -6,6 +6,9 @@
 
 - Borrow band chart points and bands through native slice props.
 
+- Borrow dashboard chart slices through TSX view props and fully initialize
+  the dashboard example records.
+
 - Align Plot with Kryon b0636e491's deterministic AVIF pin.
 
 - Align band chart axes with shared plot bounds and both labelled gridlines.

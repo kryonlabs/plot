@@ -4,34 +4,34 @@ import { Session } from "kryon/session";
 export interface XYChartProps {
     session: Session;
     props: Native.ChartProps;
-    series: Native.XYSeries[];
+    series: NativeSlice<Native.XYSeries>;
 }
 
 export interface BarChartProps {
     session: Session;
     props: Native.ChartProps;
-    categories: string[];
-    series: Native.BarSeries[];
+    categories: NativeSlice<string>;
+    series: NativeSlice<Native.BarSeries>;
 }
 
 export interface HeatmapChartProps {
     session: Session;
     props: Native.ChartProps;
-    columns: string[];
-    rows: string[];
-    cells: Native.ChartValue[];
+    columns: NativeSlice<string>;
+    rows: NativeSlice<string>;
+    cells: NativeSlice<Native.ChartValue>;
 }
 
 export interface WaterfallChartProps {
     session: Session;
     props: Native.ChartProps;
-    steps: Native.WaterfallStep[];
+    steps: NativeSlice<Native.WaterfallStep>;
 }
 
 export interface TimeCandleChartProps<Bar> {
     session: Session;
     props: Native.ChartProps;
-    bars: Bar[];
+    bars: NativeSlice<Bar>;
 }
 
 export function XYChart(widget: XYChartProps): Native.ChartHit {
