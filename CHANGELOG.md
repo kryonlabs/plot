@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align Plot with Kryon b0636e491's deterministic AVIF pin.
+
 - Align band chart axes with shared plot bounds and both labelled gridlines.
 
 - Use Kryon 75745646's direct desktop ZX player pointer input for dashboard
